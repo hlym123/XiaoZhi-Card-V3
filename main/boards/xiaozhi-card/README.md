@@ -3,33 +3,23 @@
 * [产品文档](https://docs.m5stack.com/zh_CN/core/Xiaozhi_Card_Kit)
 
 -----------------------------------
-## 获取源码
+## 固件编译
+
+开发环境：esp-idf veriosn: ESP-IDF v6.0-dev-1489-g4e036983a7
+
+1. 获取源码
 
 ```shell
 git clone https://github.com/m5stack/XiaoZhi-Card.git 
+```
 
+2. 更新子模块 
+
+```shell
 cd XiaoZhi-Card
-
 git submodule update --init --recursive 
 ```
 
------------------------------------
-## 编译、烧录
-
-* esp-idf veriosn: ESP-IDF v6.0-dev-1489-g4e036983a7
- 
-1. 配置编译目标  
-
-```shell
-idf.py set-target esp32s3
-```
-
-2. 修改配置
-
-```shell
-cp ./main/boards/xiaozhi-card/sdkconfig sdkconfig 
-```
- 
 3. 编译，烧录固件 
 
 > [!NOTE]
@@ -39,10 +29,8 @@ cp ./main/boards/xiaozhi-card/sdkconfig sdkconfig
 idf.py build flash monitor
 ```
 
-
 ------------------------------------
 ## 功能说明 v1.8.5 
-
 
 * 启动
     * 电量检查 
@@ -95,18 +83,13 @@ idf.py build flash monitor
 * 全刷策略
     * 自动触发
         * 开机
-        * 对话时长超 30 秒，退出对话时 -- 触发 AFE is full !!!
+        * 对话时长超 30 秒，退出对话时
         * 设置页面返回主页面时 
         * 引导页进入主页面 
     * 手动触发
         * 主界面左滑、右滑
- 
-TODO:
-
-1. 对话时长超 30 秒，退出对话时 -- 全刷 触发 AFE is full !!!
-2. 引导页面不会根据充电状态设置改变休眠模式 
-3. 低电量 4G 模组可能启动失败
 
 -----------------------------------
-## MCP 
+## MCP 使用
 
+TODO： 
